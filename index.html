@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theatrics Leads</title>
+    <style>
+      .form-section {
+        display: flex;
+        justify-content: center;
+      }
+
+      .form {
+        width: 35rem;
+        box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2),
+          0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: #0c362c;
+      }
+
+      .form select,
+      .form textarea {
+        padding: 10px;
+        width: 100%;
+        margin-bottom: 1rem;
+        outline: none;
+        border: none;
+      }
+
+      .input-field {
+        padding: 10px;
+        border-radius: 10px;
+        width: 100%;
+        margin-bottom: 1rem;
+        outline: none;
+        border: 2px solid #b89b5e;
+      }
+
+      textarea.input-field {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      button {
+        padding: 10px;
+        border-radius: 10px;
+        background-color: #b89b5e;
+        color: white;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #a0844d;
+      }
+
+      .toast {
+        visibility: hidden;
+        min-width: 250px;
+        margin-left: -160px;
+        background-color: #0c362c;
+        color: white;
+        text-align: center;
+        border-radius: 2px;
+        position: fixed;
+        z-index: 1;
+        left: 50%;
+        bottom: 30px;
+        font-size: 1.2rem;
+        white-space: nowrap;
+        padding: 1rem;
+      }
+
+      .toast.show {
+        visibility: visible;
+        -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+      }
+
+      @-webkit-keyframes fadein {
+        from {
+          bottom: 0;
+          opacity: 0;
+        }
+        to {
+          bottom: 30px;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadein {
+        from {
+          bottom: 0;
+          opacity: 0;
+        }
+        to {
+          bottom: 30px;
+          opacity: 1;
+        }
+      }
+
+      @-webkit-keyframes fadeout {
+        from {
+          bottom: 30px;
+          opacity: 1;
+        }
+        to {
+          bottom: 0;
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeout {
+        from {
+          bottom: 30px;
+          opacity: 1;
+        }
+        to {
+          bottom: 0;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-section">
+      <form class="form" id="myForm">
+        <!-- Name -->
+        <input
+          class="input-field"
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Your Name"
+          required
+        />
+
+        <!-- Email -->
+        <input
+          class="input-field"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Your Email"
+          required
+        />
+
+        <!-- Phone -->
+        <input
+          class="input-field"
+          type="number"
+          id="phone"
+          name="phone"
+          placeholder="Phone Number"
+          required
+          min="1000000000"
+          max="999999999999"
+          oninput="if(value.length > 12) value = value.slice(0, 12);"
+        />
+
+        <!-- Subject -->
+        <input
+          class="input-field"
+          type="text"
+          id="subject"
+          name="subject"
+          placeholder="Subject"
+          required
+        />
+
+        <!-- Message -->
+        <textarea
+          class="input-field"
+          id="message"
+          name="message"
+          placeholder="Your Message"
+          required
+        ></textarea>
+
+        <!-- Monthly Insurance Collection -->
+        <select
+          class="input-field"
+          id="monthlyInsuranceCollection"
+          name="monthlyInsuranceCollection"
+          required
+        >
+          <option value="">Monthly Insurance Collection</option>
+          <option>Start Up</option>
+          <option>20,000 – 50,000</option>
+          <option>50,000 – 100,000</option>
+          <option>100,000 – 200,000</option>
+          <option>200,000 – 500,000</option>
+          <option>500,000 – 1,000,000</option>
+        </select>
+
+        <!-- Speciality -->
+        <select class="input-field" id="speciality" name="speciality" required>
+          <option value="">Speciality</option>
+          <option>DME (Durable Medical Equipment)</option>
+          <option>Mental / Behavioral Health</option>
+          <option>Orthopedics</option>
+          <option>Home Health</option>
+          <option>ASC (Ambulatory Surgery Center)</option>
+          <option>Skilled Nursing Facility</option>
+          <option>Wound Care</option>
+          <option>OB/GYN</option>
+          <option>Family Medicine</option>
+          <option>Mental Health</option>
+          <option>Radiology</option>
+          <option>Urology</option>
+          <option>Neurology</option>
+          <option>MED</option>
+          <option>Dermatology</option>
+          <option>Podiatry</option>
+          <option>Cardiology</option>
+          <option>Oncology</option>
+          <option>Pain Management</option>
+          <option>Anesthesia</option>
+          <option>Gastroenterology</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+      <div id="toast" class="toast">Thank you! we will connect you soon</div>
+    </div>
+
+    <script type="text/javascript">
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.className = "toast show";
+        setTimeout(() => {
+          toast.className = toast.className.replace("show", "");
+        }, 3000);
+      }
+
+      document
+        .getElementById("myForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const submitButton = document.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          submitButton.innerText = "Submitting...";
+
+          const formData = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+            monthlyInsuranceCollection: document.getElementById(
+              "monthlyInsuranceCollection"
+            ).value,
+            speciality: document.getElementById("speciality").value,
+          };
+
+          try {
+            const currentDate = new Date().toISOString();
+            formData.createdAt = currentDate;
+            formData.formId = "theatrics-leads";
+
+            const response = await fetch("http://localhost:8080/add", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+              showToast("Thank you! we will connect you soon");
+              document.getElementById("myForm").reset();
+            } else {
+              showToast("Form submission failed!");
+            }
+          } catch (error) {
+            showToast("An error occurred: " + error.message);
+          } finally {
+            submitButton.disabled = false;
+            submitButton.innerText = "Submit";
+          }
+        });
+    </script>
+  </body>
+</html>
